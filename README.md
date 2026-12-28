@@ -13,7 +13,7 @@ A small e-commerce website built with HTML, CSS, JavaScript, Python (Flask) and 
 
 | Cart | Orders |
 |---|---|
-| ![Cart](screenshots/cart.png) | ![Orders](screenshots/orders.png) |
+| ![Cart](screenshots/cart.png.png) | ![Orders](screenshots/orders.png.png) |
 
 ## Tech stack
 | Part | Technology |
