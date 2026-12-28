@@ -2,7 +2,7 @@
 
 A small e-commerce website built with HTML, CSS, JavaScript, Python (Flask) and SQLite, run with Docker.
 
-![Home page](screenshots/home.png)
+![Home page](screenshots/home.png.png)
 
 ## Features
 - Product listing with search and category filters
