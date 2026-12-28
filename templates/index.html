@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bazaario</title>
+  <link rel="icon" href="/static/images/logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <img src="/static/images/logo.svg" alt="" width="36" height="36"><strong>Bazaario</strong>
+    <input id="search" type="search" placeholder="Search products" aria-label="Search products">
+    <button id="accountBtn">Log in</button>
+    <button id="cartBtn"><img src="/static/images/cart.svg" alt="" width="22" height="22"> Cart (<span id="count">0</span>)</button>
+  </header>
+  <main>
+    <h1>Everyday things, fairly priced.</h1>
+    <nav id="cats"></nav>
+    <section id="grid"></section>
+  </main>
+
+  <dialog id="cartBox">
+    <h2>Your cart</h2>
+    <div id="lines"></div>
+    <p><b>Total: <span id="total"></span></b></p>
+    <textarea id="address" rows="3" placeholder="Delivery address" aria-label="Delivery address"></textarea>
+    <button id="order">Place order (cash on delivery)</button>
+    <form method="dialog"><button class="plain">Close</button></form>
+  </dialog>
+
+  <dialog id="accountBox">
+    <div id="authForm">
+      <h2>Your account</h2>
+      <input id="email" type="email" placeholder="Email" aria-label="Email">
+      <input id="password" type="password" placeholder="Password (6+ characters)" aria-label="Password">
+      <button data-auth="login">Log in</button>
+      <button data-auth="register">Create account</button>
+    </div>
+    <div id="profile" hidden>
+      <h2>Your orders</h2>
+      <div id="orders"></div>
+      <button id="logout">Log out</button>
+    </div>
+    <form method="dialog"><button class="plain">Close</button></form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

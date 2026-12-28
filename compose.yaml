@@ -1,0 +1,58 @@
+version: "3.8"
+
+services:
+
+  app:
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: bazaario-app
+
+    restart: unless-stopped
+
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      DB_PATH: /data/shop.db
+
+    volumes:
+      - bazaario_data:/data
+
+    expose:
+      - "8000"
+
+    networks:
+      - bazaario-network
+
+
+  nginx:
+
+    image: nginx:stable-alpine
+
+    container_name: bazaario-nginx
+
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+    depends_on:
+      - app
+
+    networks:
+      - bazaario-network
+
+
+volumes:
+
+  bazaario_data:
+
+
+networks:
+
+  bazaario-network:
+    driver: bridge
