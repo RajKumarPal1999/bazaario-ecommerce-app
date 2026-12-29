@@ -38,8 +38,7 @@ A small e-commerce website built with HTML, CSS, JavaScript, Python (Flask) and 
 ## Run with Docker
 Requires Git, Docker and Docker Compose.
 
-    git clone https://github.com/YOUR_USERNAME/bazaario.git
-    cd bazaario
+    cd shop
     docker compose up -d --build
 
 Open the server's address in a browser, using the port set in `compose.yaml`.
